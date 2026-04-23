@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* طباعة فقط CV */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    background: white;
+  }
+
+  /* اخفاء كل شيء */
+  .no-print {
+    display: none !important;
+  }
+
+  /* نخلي الصفحة كلها بس CV */
+  main {
+    display: block !important;
+  }
+
+  main > div {
+    display: block !important;
+  }
+
+  /* نخلي CV ياخذ كامل الصفحة */
+  #cv-preview {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  /* نحافظ على الألوان */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
